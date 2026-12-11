@@ -93,6 +93,17 @@ def advisory(workflow: dict[str, Any]) -> bool:
     return any(w in text for w in ADVISORY_WORDS)
 
 
+def _latest_run(runs: dict[str, Any] | None) -> dict[str, Any] | None:
+    """The newest run, skipping the run that is collecting this data right now (it is always
+    "in progress" while it looks at itself; its previous run tells more)."""
+    own = os.environ.get("GITHUB_RUN_ID")
+    for run in (runs or {}).get("workflow_runs") or []:
+        if own and str(run.get("id")) == own:
+            continue
+        return run
+    return None
+
+
 def workflow_state(run: dict[str, Any] | None, is_advisory: bool) -> str:
     """ok | warning | failing | running | none"""
     if run is None:
@@ -131,23 +142,12 @@ def collect_repo(full: str, repo: dict[str, Any] | None, token: str | None) -> d
     for wf in get_all(f"/repos/{full}/actions/workflows", token, key="workflows"):
         if wf.get("state") != "active" or wf.get("path", "").startswith("dynamic/"):
             continue  # Dependabot / Pages-builder pseudo workflows
-        runs = get(
-            f"/repos/{full}/actions/workflows/{wf['id']}/runs?branch={urllib.parse.quote(branch)}"
-            "&per_page=1&exclude_pull_requests=true",
-            token,
-        )
-        run = (
-            (runs or {}).get("workflow_runs", [None])[0]
-            if (runs or {}).get("workflow_runs")
-            else None
+        base = f"/repos/{full}/actions/workflows/{wf['id']}/runs?per_page=3"
+        run = _latest_run(
+            get(f"{base}&branch={urllib.parse.quote(branch)}&exclude_pull_requests=true", token)
         )
         if run is None:  # e.g. tag-only workflows (Release): their latest run on any ref
-            runs = get(f"/repos/{full}/actions/workflows/{wf['id']}/runs?per_page=1", token)
-            run = (
-                (runs or {}).get("workflow_runs", [None])[0]
-                if (runs or {}).get("workflow_runs")
-                else None
-            )
+            run = _latest_run(get(base, token))
         is_adv = advisory(wf)
         workflows.append(
             {
