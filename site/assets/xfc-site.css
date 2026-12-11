@@ -1,0 +1,86 @@
+/* Shared header and footer of every XFileConverter site (home, docs, registry, repos, install).
+   Served from https://xfileconverter.github.io/assets/; xfc-site.js fills the placeholders
+   <div id="xfc-site-header"></div> and <div id="xfc-site-footer"></div>. */
+
+.xfc-site {
+  --xfc-bar-bg: #1b2240;
+  --xfc-bar-fg: #e8eaf6;
+  --xfc-bar-muted: #a9b0d6;
+  --xfc-bar-accent: #8c9eff;
+  --xfc-foot-bg: #f4f5fa;
+  --xfc-foot-fg: #3a3f55;
+  --xfc-foot-muted: #6b7088;
+  --xfc-foot-line: #e1e3ee;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+.xfc-site *, .xfc-site *::before, .xfc-site *::after { box-sizing: inherit; }
+
+@media (prefers-color-scheme: dark) {
+  .xfc-site {
+    --xfc-foot-bg: #14161f;
+    --xfc-foot-fg: #d5d8e8;
+    --xfc-foot-muted: #9297ad;
+    --xfc-foot-line: #262a38;
+  }
+}
+/* the docs choose their scheme with a toggle */
+[data-md-color-scheme="default"] .xfc-site {
+  --xfc-foot-bg: #f4f5fa; --xfc-foot-fg: #3a3f55; --xfc-foot-muted: #6b7088; --xfc-foot-line: #e1e3ee;
+}
+[data-md-color-scheme="slate"] .xfc-site {
+  --xfc-foot-bg: #14161f; --xfc-foot-fg: #d5d8e8; --xfc-foot-muted: #9297ad; --xfc-foot-line: #262a38;
+}
+
+#xfc-site-header { min-height: 48px; background: #1b2240; }
+
+/* ---- header bar ---- */
+.xfc-bar { background: var(--xfc-bar-bg); color: var(--xfc-bar-fg); font-size: 15px; }
+.xfc-bar-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 48px;
+  display: flex; align-items: center; gap: 22px;
+}
+.xfc-brand {
+  display: flex; align-items: center; gap: 9px; color: var(--xfc-bar-fg) !important;
+  text-decoration: none !important; font-weight: 650; letter-spacing: .01em; white-space: nowrap;
+}
+.xfc-brand svg { width: 24px; height: 24px; flex: none; }
+.xfc-nav { display: flex; align-items: center; gap: 4px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.xfc-nav::-webkit-scrollbar { display: none; }
+.xfc-nav a {
+  color: var(--xfc-bar-muted) !important; text-decoration: none !important; padding: 13px 10px 11px;
+  border-bottom: 2px solid transparent; white-space: nowrap; transition: color .15s;
+}
+.xfc-nav a:hover { color: var(--xfc-bar-fg) !important; }
+.xfc-nav a[aria-current="page"] { color: var(--xfc-bar-fg) !important; border-bottom-color: var(--xfc-bar-accent); }
+.xfc-nav .xfc-gh { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.xfc-nav .xfc-gh svg { width: 17px; height: 17px; fill: currentColor; }
+@media (max-width: 640px) {
+  .xfc-bar-inner { gap: 10px; padding: 0 12px; }
+  .xfc-brand span { display: none; }
+  .xfc-nav a { padding: 13px 7px 11px; }
+  .xfc-nav .xfc-gh span { display: none; }
+}
+
+/* ---- footer ---- */
+.xfc-footer { background: var(--xfc-foot-bg); color: var(--xfc-foot-fg); border-top: 1px solid var(--xfc-foot-line); font-size: 14px; }
+.xfc-footer-inner {
+  max-width: 1200px; margin: 0 auto; padding: 36px 20px 22px;
+  display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 28px;
+}
+.xfc-footer h2 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .07em; margin: 0 0 10px;
+  color: var(--xfc-foot-muted); font-weight: 650;
+}
+.xfc-footer ul { list-style: none; margin: 0; padding: 0; }
+.xfc-footer li { margin: 0 0 7px; }
+.xfc-footer a { color: var(--xfc-foot-fg) !important; text-decoration: none !important; }
+.xfc-footer a:hover { text-decoration: underline !important; }
+.xfc-footer .xfc-about p { margin: 8px 0 0; color: var(--xfc-foot-muted); max-width: 30em; }
+.xfc-footer .xfc-brand { color: var(--xfc-foot-fg) !important; }
+.xfc-footer-bottom {
+  max-width: 1200px; margin: 0 auto; padding: 14px 20px 26px; color: var(--xfc-foot-muted);
+  border-top: 1px solid var(--xfc-foot-line); font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 18px;
+}
+@media (max-width: 760px) { .xfc-footer-inner { grid-template-columns: 1fr 1fr; } .xfc-about { grid-column: 1 / -1; } }

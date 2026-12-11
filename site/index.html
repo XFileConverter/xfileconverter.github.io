@@ -2,14 +2,138 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>XFileConverter</title>
-  <!-- Temporary: the organization home page redirects to the documentation. -->
-  <meta http-equiv="refresh" content="0; url=https://xfileconverter.github.io/xfc-docs/">
-  <link rel="canonical" href="https://xfileconverter.github.io/xfc-docs/">
-  <meta name="robots" content="noindex">
-  <script>location.replace("https://xfileconverter.github.io/xfc-docs/" + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XFileConverter: a modular, self-updating file converter</title>
+  <meta name="description" content="Convert files between formats with one portable program. Every converter is an independent module that installs and updates itself.">
+  <link rel="stylesheet" href="assets/xfc-site.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/xfc-site.js" defer></script>
+  <script src="assets/home.js" defer></script>
 </head>
 <body>
-  <p>Redirecting to the <a href="https://xfileconverter.github.io/xfc-docs/">XFileConverter documentation</a>…</p>
+  <div id="xfc-site-header"></div>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Open source · Windows, macOS, Linux</p>
+        <h1>Convert any file. <span>Add formats as modules.</span></h1>
+        <p class="lede">XFileConverter is one portable program that converts files between formats.
+          Every converter is an independent module: install the ones you need, and they keep
+          themselves up to date.</p>
+
+        <div class="install" role="tablist" aria-label="Install command">
+          <div class="tabs">
+            <button role="tab" class="tab" data-os="unix" aria-selected="true">Linux / macOS</button>
+            <button role="tab" class="tab" data-os="win" aria-selected="false">Windows</button>
+          </div>
+          <div class="cmd" data-os="unix">
+            <code>curl -fsSL https://xfileconverter.github.io/xfc-distribution/install.sh | sh</code>
+            <button class="copy" type="button" aria-label="Copy the command">Copy</button>
+          </div>
+          <div class="cmd" data-os="win" hidden>
+            <code>irm https://xfileconverter.github.io/xfc-distribution/install.ps1 | iex</code>
+            <button class="copy" type="button" aria-label="Copy the command">Copy</button>
+          </div>
+          <p class="note">No Python or admin rights needed. <a href="xfc-distribution/">More install options</a></p>
+        </div>
+
+        <div class="actions">
+          <a class="btn primary" href="xfc-docs/installing/">Get started</a>
+          <a class="btn" href="xfc-registry/">Browse modules</a>
+          <a class="btn" href="xfc-docs/making-modules/">Make a module</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats wrap" aria-label="Registry numbers">
+      <div><strong id="stat-modules">–</strong><span>modules in the registry</span></div>
+      <div><strong id="stat-formats">–</strong><span>formats known</span></div>
+      <div><strong id="stat-pairs">–</strong><span>direct conversions</span></div>
+      <div><strong id="stat-updated">–</strong><span>registry updated</span></div>
+    </section>
+
+    <section class="wrap demo">
+      <div>
+        <h2>One command for every format</h2>
+        <p>XFileConverter detects what a file is, finds the cheapest chain of converters to the
+          format you asked for, and runs each step in its own process. When no installed module
+          can do it, it tells you which one in the registry can.</p>
+        <a href="xfc-docs/modules/">How modules are managed →</a>
+      </div>
+<pre class="term" aria-label="Example session"><span class="p">$</span> xfc-cli convert photo.png -t webp -O quality=80
+<span class="o">photo.png → photo.webp  (image/png → image/webp, 0.23s)</span>
+<span class="p">$</span> xfc-cli routes png webp
+<span class="o">route: image/png → xfc/raster → image/webp [conv.pillow]  (cost 2)
+  1. image/png → xfc/raster  [conv.pillow 0.1.0]
+  2. xfc/raster → image/webp  [conv.pillow 0.1.0]
+       -O quality=…  (int, default 90, 1..100)  Quality – JPEG and lossy WebP</span>
+<span class="p">$</span> xfc-cli modules update</pre>
+    </section>
+
+    <section class="wrap features">
+      <h2>Built from small, independent pieces</h2>
+      <div class="grid">
+        <article>
+          <h3>Modular</h3>
+          <p>Core, manager, command line and each converter live in their own repositories and
+            release on their own schedule. Install only the formats you use.</p>
+        </article>
+        <article>
+          <h3>Self-updating</h3>
+          <p>Updates are staged and checked before they're used; a failed update rolls back.
+            Modules that are in use switch over at the next start.</p>
+        </article>
+        <article>
+          <h3>Portable</h3>
+          <p>Everything (Python runtime, modules, settings) lives in one folder. Move it, copy
+            it to a USB stick, or delete it to uninstall.</p>
+        </article>
+        <article>
+          <h3>Isolated</h3>
+          <p>Each converter runs in its own process with its own Python packages, so two modules
+            can never break each other's dependencies.</p>
+        </article>
+        <article>
+          <h3>Open registry</h3>
+          <p>A public list of modules with verified, attested releases. Anyone can register a
+            module with a short form.</p>
+        </article>
+        <article>
+          <h3>Made to be extended</h3>
+          <p>A converter is a Python class and a few lines of TOML. The devkit creates, tests,
+            debugs and releases modules for you.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap build">
+      <div class="build-text">
+        <h2>Write a converter in an afternoon</h2>
+        <p>The developer kit runs inside your installation, so you test with exactly what your
+          users run. It creates the repository, declares formats and conversions, runs the
+          conformance tests, converts real files with your code, publishes to GitHub and tags
+          releases.</p>
+        <a class="btn primary" href="xfc-docs/making-modules/">Step-by-step guide</a>
+        <a class="btn" href="xfc-docs/reference/">Module reference</a>
+      </div>
+<pre class="term"><span class="p">$</span> xfc-cli modules install entry.devkit
+<span class="p">$</span> xfc-devkit new converter heif
+<span class="p">$</span> cd xfc-conv-heif
+<span class="p">$</span> xfc-devkit add conversion --from image/heic --to xfc/raster
+<span class="p">$</span> xfc-devkit test
+<span class="p">$</span> xfc-devkit try photo.heic -t png
+<span class="p">$</span> xfc-devkit publish &amp;&amp; xfc-devkit release 0.1.0
+<span class="p">$</span> xfc-devkit register</pre>
+    </section>
+
+    <section class="wrap modules-list">
+      <h2>In the registry</h2>
+      <p class="muted">Live from the <a href="xfc-registry/">module registry</a>.</p>
+      <div id="module-cards" class="cards"><p class="muted">Loading…</p></div>
+    </section>
+  </main>
+
+  <div id="xfc-site-footer"></div>
 </body>
 </html>

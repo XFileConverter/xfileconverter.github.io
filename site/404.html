@@ -4,14 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · XFileConverter</title>
+  <link rel="stylesheet" href="/assets/xfc-site.css">
+  <script src="/assets/xfc-site.js" defer></script>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 15vh auto; padding: 0 1.5rem; line-height: 1.5; }
-    a { color: #3f51b5; }
+    body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color-scheme: light dark; }
+    main { max-width: 36rem; margin: 12vh auto 14vh; padding: 0 1.5rem; }
+    a { color: #3d5afe; }
+    @media (prefers-color-scheme: dark) { body { background: #0f111a; color: #e6e8f2; } a { color: #7c8dff; } }
   </style>
 </head>
 <body>
-  <h1>Page not found</h1>
-  <p>Try the <a href="https://xfileconverter.github.io/xfc-docs/">documentation</a> or the
-     <a href="https://xfileconverter.github.io/xfc-registry/">module registry</a>.</p>
+  <div id="xfc-site-header"></div>
+  <main>
+    <h1>Page not found</h1>
+    <p>Try the <a href="/">home page</a>, the <a href="/xfc-docs/">documentation</a> or the
+       <a href="/xfc-registry/">module registry</a>.</p>
+  </main>
+  <div id="xfc-site-footer"></div>
 </body>
 </html>

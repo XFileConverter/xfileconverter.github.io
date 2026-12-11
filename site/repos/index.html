@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repositories · XFileConverter</title>
+  <meta name="description" content="Releases, CI, issues and pull requests of every XFileConverter repository in one place.">
+  <link rel="stylesheet" href="../assets/xfc-site.css">
+  <link rel="stylesheet" href="repos.css">
+  <script src="../assets/xfc-site.js" defer></script>
+  <script src="repos.js" defer></script>
+</head>
+<body>
+  <div id="xfc-site-header"></div>
+  <main class="wrap">
+    <header class="page-head">
+      <h1>Repositories</h1>
+      <p class="muted">Every repository of the organization and every module in the registry: releases,
+        the latest run of each workflow on the default branch, open issues and pull requests.
+        A failed macOS (advisory) run counts as a warning. <span id="generated"></span></p>
+    </header>
+
+    <section id="summary" class="summary" aria-label="Summary"></section>
+
+    <div class="controls">
+      <input id="search" type="search" placeholder="Filter by name, module id, topic…" aria-label="Filter repositories">
+      <div class="seg" role="group" aria-label="Show">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="attention" aria-pressed="false">Needs attention</button>
+        <button type="button" data-filter="modules" aria-pressed="false">Modules</button>
+      </div>
+    </div>
+
+    <div id="groups"><p class="muted">Loading…</p></div>
+    <p class="legend muted">
+      <span class="dot ok"></span> passing
+      <span class="dot warning"></span> warning (advisory or cancelled)
+      <span class="dot failing"></span> failing
+      <span class="dot running"></span> running
+      <span class="dot none"></span> no runs ·
+      Data refreshes every 30 minutes (<a href="https://github.com/XFileConverter/xfileconverter.github.io/actions/workflows/pages.yml">refresh now</a>, needs write access).
+    </p>
+  </main>
+  <div id="xfc-site-footer"></div>
+</body>
+</html>
