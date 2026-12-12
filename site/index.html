@@ -61,7 +61,17 @@
           can do it, it tells you which one in the registry can.</p>
         <a href="xfc-docs/modules/">How modules are managed →</a>
       </div>
-<pre class="term" aria-label="Example session"><span class="p">$</span> xfc-cli convert photo.png -t webp -O quality=80
+<pre class="term" aria-label="Example session"><span class="p">$</span> xfc-cli convert photo.png -t webp
+<span class="o">xfc-cli: photo.png: can't detect the format of 'photo.png': no installed module recognizes it (pass the format explicitly if you know it)
+xfc-cli: install conv.pillow for image/png → image/webp: xfc-cli modules install conv.pillow</span>
+<span class="p">$</span> xfc-cli modules install conv.pillow
+<span class="o">These changes will be made:
+  fmt.raster: 0.1.0 (dependency)
+  conv.pillow: 0.1.0 (requested)
+Continue? [Y/n] y
+installed conv.pillow@0.1.0
+installed fmt.raster@0.1.0</span>
+<span class="p">$</span> xfc-cli convert photo.png -t webp -O quality=80
 <span class="o">photo.png → photo.webp  (image/png → image/webp, 0.23s)</span>
 <span class="p">$</span> xfc-cli routes png webp
 <span class="o">route: image/png → xfc/raster → image/webp [conv.pillow]  (cost 2)
