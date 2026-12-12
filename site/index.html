@@ -31,11 +31,15 @@
             <code>curl -fsSL https://xfileconverter.github.io/xfc-distribution/install.sh | sh</code>
             <button class="copy" type="button" aria-label="Copy the command">Copy</button>
           </div>
-          <div class="cmd" data-os="win" hidden>
-            <code>irm https://xfileconverter.github.io/xfc-distribution/install.ps1 | iex</code>
-            <button class="copy" type="button" aria-label="Copy the command">Copy</button>
+          <div class="cmd win" data-os="win" hidden>
+            <a class="download" href="https://github.com/XFileConverter/xfc-distribution/releases/latest/download/xfileconverter-setup-windows-x86_64.exe">Download the installer</a>
+            <span class="alt">or in PowerShell: <code>irm https://xfileconverter.github.io/xfc-distribution/install.ps1 | iex</code></span>
+            <button class="copy" type="button" aria-label="Copy the PowerShell command">Copy</button>
           </div>
-          <p class="note">No Python or admin rights needed. <a href="xfc-distribution/">More install options</a></p>
+          <p class="note">No Python or admin rights needed.
+            <span class="os-note" data-os="win" hidden>The installer is unsigned: when Windows warns, click
+              <b>More info</b> → <b>Run anyway</b>.</span>
+            <a href="xfc-distribution/">More install options</a></p>
         </div>
 
         <div class="actions">

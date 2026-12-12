@@ -6,7 +6,7 @@
     document.querySelectorAll(".tab").forEach(function (t) {
       t.setAttribute("aria-selected", String(t.dataset.os === os));
     });
-    document.querySelectorAll(".cmd").forEach(function (c) { c.hidden = c.dataset.os !== os; });
+    document.querySelectorAll(".cmd, .os-note").forEach(function (c) { c.hidden = c.dataset.os !== os; });
   }
   document.querySelectorAll(".tab").forEach(function (t) {
     t.addEventListener("click", function () { select(t.dataset.os); });
