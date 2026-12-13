@@ -1,6 +1,9 @@
 # Publishes site/ as the organization's root site, https://xfileconverter.github.io/: the home
 # page, the shared header/footer (assets/xfc-site.*) and the repository status page (/repos/),
-# whose data (repos/status.json) is collected here every 30 minutes.
+# whose data (repos/status.json) is collected on every run. GitHub often drops scheduled runs,
+# so the schedule is only a fallback: xfc-registry's Build index workflow sends a
+# `status-refresh` repository_dispatch (via the org's xfc-bot app) after every index rebuild,
+# i.e. after every module release and at least hourly.
 # Project sites (/xfc-docs/, /xfc-registry/, /xfc-distribution/) are served from their own repos.
 name: Pages
 
@@ -8,7 +11,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "7,37 * * * *"
+    - cron: "7,37 * * * *"        # fallback; GitHub drops scheduled runs under load
+  repository_dispatch:
+    types: [status-refresh]       # sent by xfc-registry's Build index workflow
   workflow_dispatch:
 
 permissions:
