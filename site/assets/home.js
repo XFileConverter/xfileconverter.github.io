@@ -35,6 +35,25 @@
     return e;
   }
 
+  // MAJOR.MINOR.PATCH + optional a|b|rcN as a sortable array; unparsable versions sort first
+  function versionKey(v) {
+    var m = /^(\d+)\.(\d+)\.(\d+)(?:(a|b|rc)(\d+))?$/.exec(String(v));
+    if (!m) return [-1, 0, 0, 0, 0];
+    return [+m[1], +m[2], +m[3], m[4] ? { a: 0, b: 1, rc: 2 }[m[4]] : 3, +(m[5] || 0)];
+  }
+  function newer(a, b) {
+    var x = versionKey(a.version), y = versionKey(b.version);
+    for (var i = 0; i < 5; i++) if (x[i] !== y[i]) return x[i] > y[i];
+    return false;
+  }
+  // the highest stable version (else the highest pre-release), not the newest by date
+  function latestRelease(rels) {
+    var stable = rels.filter(function (r) { return !r.prerelease; });
+    return (stable.length ? stable : rels).reduce(function (best, r) {
+      return !best || newer(r, best) ? r : best;
+    }, null);
+  }
+
   fetch("/xfc-registry/index.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (idx) {
@@ -49,14 +68,15 @@
       var box = document.getElementById("module-cards");
       box.textContent = "";
       var order = { converter: 0, format: 1, entrypoint: 2, library: 3, core: 4, manager: 5 };
+      function rank(kind) { return Object.prototype.hasOwnProperty.call(order, kind) ? order[kind] : 9; }
       ids.sort(function (a, b) {
-        return (order[idx.modules[a].kind] - order[idx.modules[b].kind]) || a.localeCompare(b);
+        return (rank(idx.modules[a].kind) - rank(idx.modules[b].kind)) || a.localeCompare(b);
       });
       ids.forEach(function (id) {
         var m = idx.modules[id];
         var a = el("a", "card");
         a.href = "https://github.com/" + m.repo;
-        var latest = (m.releases || []).filter(function (r) { return !r.prerelease; })[0] || (m.releases || [])[0];
+        var latest = latestRelease(m.releases || []);
         a.appendChild(el("span", "ver", latest ? latest.version : "no release"));
         a.appendChild(el("span", "id", id));
         a.appendChild(el("p", null, m.description));

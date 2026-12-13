@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -28,6 +29,7 @@ from typing import Any
 ORG = "XFileConverter"
 API = "https://api.github.com"
 REGISTRY_INDEX = "https://xfileconverter.github.io/xfc-registry/index.json"
+VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)(?:(a|b|rc)(\d+))?$")
 PREVIOUS = "https://xfileconverter.github.io/repos/status.json"
 SCHEMA = 1
 
@@ -48,6 +50,23 @@ GROUPS = {
 }
 # Workflows whose failure is only a warning (scarce runners, advisory jobs).
 ADVISORY_WORDS = ("macos", "advisory")
+
+
+def version_key(version: Any) -> tuple[int, ...]:
+    """Sort key of a module version (``MAJOR.MINOR.PATCH`` + optional ``a|b|rcN``)."""
+    m = VERSION_RE.match(str(version))
+    if not m:
+        return (-1,)
+    major, minor, patch, pre, num = m.groups()
+    rank = {"a": 0, "b": 1, "rc": 2, None: 3}[pre]
+    return (int(major), int(minor), int(patch), rank, int(num or 0))
+
+
+def latest_version(releases: list[dict[str, Any]]) -> str | None:
+    """The highest stable version, else the highest pre-release (not the newest by date)."""
+    pool = [r for r in releases if not r.get("prerelease")] or releases
+    best = max(pool, key=lambda r: version_key(r.get("version")), default=None)
+    return best["version"] if best else None
 
 
 def get(url: str, token: str | None, accept: str = "application/vnd.github+json") -> Any:
@@ -251,10 +270,7 @@ def main(argv: list[str]) -> int:
                 "kind": m.get("kind"),
                 "default": m.get("default", False),
                 "deprecated": m.get("deprecated", False),
-                "registry_version": next(
-                    (r["version"] for r in rels if not r.get("prerelease")),
-                    rels[0]["version"] if rels else None,
-                ),
+                "registry_version": latest_version(rels),
                 "stale": bool(m.get("stale")),
             }
         )
