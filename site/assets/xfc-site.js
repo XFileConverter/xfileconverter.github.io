@@ -92,11 +92,13 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();
-  // the docs swap pages without reloading (instant navigation): re-mark the current link
+  // the docs swap pages without reloading (instant navigation): re-mark the current link and
+  // refill the footer, whose placeholder sits in the swapped .md-container and arrives empty
   if (window.document$ && window.document$.subscribe) {
     window.document$.subscribe(function () {
       var h = document.getElementById("xfc-site-header");
       if (h) h.innerHTML = header();
+      mount();
     });
   }
 })();
