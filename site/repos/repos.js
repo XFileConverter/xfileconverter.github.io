@@ -78,8 +78,9 @@
     c.appendChild(wf);
 
     var meta = el("div", "meta");
-    meta.appendChild(link(r.url + "/issues", r.open_issues + " issue" + (r.open_issues === 1 ? "" : "s")));
-    meta.appendChild(link(r.url + "/pulls", r.open_pulls + " PR" + (r.open_pulls === 1 ? "" : "s")));
+    // a repo that couldn't be read on the first refresh has no counts (stale placeholder)
+    meta.appendChild(link(r.url + "/issues", (r.open_issues || 0) + " issue" + (r.open_issues === 1 ? "" : "s")));
+    meta.appendChild(link(r.url + "/pulls", (r.open_pulls || 0) + " PR" + (r.open_pulls === 1 ? "" : "s")));
     meta.appendChild(link(r.url + "/releases", (r.releases_count || 0) + " release" + (r.releases_count === 1 ? "" : "s")));
     meta.appendChild(link(r.url + "/actions", "Actions"));
     if (r.homepage) meta.appendChild(link(r.homepage, "Site"));
